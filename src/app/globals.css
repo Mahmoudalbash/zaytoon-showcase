@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Subtle, thin scrollbar for scrollable panels (e.g. the product modal body) */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 74, 62, 0.25) transparent;
+}
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(45, 74, 62, 0.25);
+  border-radius: 9999px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(45, 74, 62, 0.4);
+}
+
+:root {
+  /*
+    Zaytoon Palette (Olive / Sand / Copper)
+    Primary:
+      Deep Olive:   #2D4A3E
+      Mid Olive:    #4A6B5D
+      Light Olive:  #7A9B8E
+    Support:
+      Sandy Gold:   #C9A961
+      Warm Cream:   #F5F1E8
+      Pure White:   #FFFFFF
+    Text:
+      Dark Gray:    #2C2C2C
+      Mid Gray:     #5A5A5A
+      Light Gray:   #8C8C8C
+    Interaction:
+      Warm Copper:  #B87333
+      Soft Earth:   #A67B5B
+      Light Gold:   #D4C4A8
+    States:
+      Success:      #4A7C59
+      Danger:       #C44536
+      Info:         #3D6B8F
+      Warning:      #D4A843
+  */
+
+  /* Core app surfaces */
+  --background: #FFFFFF;
+  --foreground: #2C2C2C;
+
+  /* Brand tokens */
+  --primary: #2D4A3E;        /* deep olive */
+  --primary-medium: #4A6B5D; /* medium olive */
+  --primary-light: #7A9B8E;  /* light olive */
+  --primary-dark: #233a30;   /* slightly darker than deep olive for hover */
+
+  --secondary: #C9A961;       /* sandy gold */
+  --secondary-light: #D4C4A8; /* light gold */
+  --secondary-dark: #A67B5B;  /* soft earth/calm earthy */
+
+  --accent: #B87333;          /* warm copper */
+  --muted: #F5F1E8;           /* warm cream */
+
+  /* Text Greys */
+  --text-dark: #2C2C2C;
+  --text-mid: #5A5A5A;
+  --text-light: #8C8C8C;
+
+  /* Explicit theme colors */
+  --bg-dark: #2D4A3E;
+  --text-on-dark: #FFFFFF;
+  --text-muted-on-dark: #D4C4A8;
+
+  --bg-light: #F5F1E8;
+  --text-on-light: #2C2C2C;
+
+  /* States */
+  --success: #4A7C59;
+  --warning: #D4A843;
+  --error: #C44536;
+  --info: #3D6B8F;
+
+  --border-radius: 12px;
+  --font-sans: sans-serif;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-cairo), var(--font-sans);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-alexandria), var(--font-cairo), sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Utility to hide scrollbar */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
